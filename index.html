@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SkillForge | Skill Training Institute</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f5f7fa;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: #ffffff;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Roboto', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: #d35400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #2c3e50;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #d35400;
+}
+
+.header-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.btn-login {
+  padding: 10px 20px;
+  background: transparent;
+  border: 2px solid #d35400;
+  color: #d35400;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.btn-login:hover {
+  background: #d35400;
+  color: white;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #d35400 0%, #a04000 100%);
+  padding: 80px 20px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1920&q=80') center/cover no-repeat;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 56px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 40px;
+  opacity: 0.95;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-hero {
+  padding: 18px 40px;
+  background: white;
+  color: #d35400;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.btn-hero:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.btn-hero-secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-hero-secondary:hover {
+  background: white;
+  color: #d35400;
+}
+
+/* Enrollment Section */
+.enrollment {
+  padding: 80px 20px;
+  background: #f5f7fa;
+}
+
+.enrollment-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.enrollment-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.enrollment-text h2 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.enrollment-text p {
+  font-size: 18px;
+  color: #7f8c8d;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.enrollment-benefits {
+  list-style: none;
+}
+
+.enrollment-benefits li {
+  padding: 15px 0;
+  padding-left: 40px;
+  position: relative;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+.enrollment-benefits li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #d35400;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Enrollment Form */
+.appointment-form {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.form-header {
+  margin-bottom: 30px;
+}
+
+.form-header h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.form-header p {
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #2c3e50;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 14px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s;
+  background: #fafafa;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+  background: white;
+  border-color: #d35400;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #d35400;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(211, 84, 0, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #bdc3c7;
+}
+
+.btn-appointment {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #d35400 0%, #a04000 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 20px rgba(211, 84, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-appointment::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-appointment:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-appointment:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(211, 84, 0, 0.5);
+}
+
+.btn-appointment:active {
+  transform: translateY(-1px);
+}
+
+.success-message {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  z-index: 10000;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.success-message.show {
+  display: block;
+  animation: fadeIn 0.3s;
+}
+
+.success-message::before {
+  content: '✓';
+  display: block;
+  width: 80px;
+  height: 80px;
+  background: #27ae60;
+  color: white;
+  border-radius: 50%;
+  font-size: 50px;
+  line-height: 80px;
+  margin: 0 auto 20px;
+  animation: scaleIn 0.5s;
+}
+
+.success-message h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 24px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.success-message p {
+  color: #7f8c8d;
+  font-size: 16px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  backdrop-filter: blur(5px);
+}
+
+.overlay.show {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.form-error {
+  color: #e74c3c;
+  font-size: 13px;
+  margin-top: 5px;
+  display: none;
+}
+
+.form-group.error input,
+.form-group.error select,
+.form-group.error textarea {
+  border-color: #e74c3c;
+}
+
+.form-group.error .form-error {
+  display: block;
+}
+
+/* Features */
+.features {
+  padding: 80px 20px;
+  background: #ffffff;
+}
+
+.features-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 60px;
+  color: #2c3e50;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.feature-item {
+  text-align: center;
+  padding: 30px;
+  background: #f5f7fa;
+  border-radius: 15px;
+  transition: all 0.3s;
+}
+
+.feature-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.feature-item h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.feature-item p {
+  color: #7f8c8d;
+  font-size: 15px;
+}
+
+/* Programs */
+.services {
+  padding: 80px 20px;
+  background: #f5f7fa;
+}
+
+.services-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.service-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.service-image {
+  width: 100%;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  background-color: #ffe6d9;
+}
+
+.service-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(211, 84, 0, 0.3) 0%, rgba(160, 64, 0, 0.3) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.service-content {
+  padding: 25px;
+}
+
+.service-content h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.service-content p {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.service-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: #d35400;
+  margin-bottom: 15px;
+}
+
+.service-features {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+.service-features li {
+  color: #7f8c8d;
+  font-size: 13px;
+  margin-bottom: 8px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.service-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.btn-book {
+  width: 100%;
+  padding: 12px;
+  background: #d35400;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-book:hover {
+  background: #a04000;
+}
+
+/* Trainers */
+.doctors {
+  padding: 80px 20px;
+  background: #ffffff;
+}
+
+.doctors-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.doctor-card {
+  background: #f5f7fa;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.doctor-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.doctor-image {
+  width: 100%;
+  height: 300px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #ffe6d9;
+  position: relative;
+}
+
+.doctor-content {
+  padding: 25px;
+}
+
+.doctor-name {
+  font-family: 'Roboto', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #2c3e50;
+}
+
+.doctor-specialty {
+  color: #d35400;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.doctor-experience {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.doctor-qualification {
+  color: #7f8c8d;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* Footer */
+footer {
+  background: #2c3e50;
+  color: white;
+  padding: 60px 20px 30px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #d35400;
+  text-transform: uppercase;
+}
+
+.footer-section p,
+.footer-section a {
+  color: #bdc3c7;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 2;
+  display: block;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: #d35400;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid #34495e;
+  color: #95a5a6;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-main {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .enrollment-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .enrollment-text h2 {
+    font-size: 32px;
+  }
+
+  .services-grid,
+  .doctors-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-main">
+    <div class="logo">🔧 SkillForge</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="#enrollment" class="btn-login">Enroll Now</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-container">
+    <h1>Master Skills for Success</h1>
+    <p>Professional skill training programs with hands-on experience. Get job-ready with industry-relevant skills and certification.</p>
+    <div class="hero-cta">
+      <a href="#enrollment" class="btn-hero">Enroll Now</a>
+      <a href="#programs" class="btn-hero btn-hero-secondary">View Programs</a>
+    </div>
+  </div>
+</section>
+
+<section class="enrollment" id="enrollment">
+  <div class="enrollment-container">
+    <div class="enrollment-content">
+      <div class="enrollment-text">
+        <h2>Start Your Training</h2>
+        <p>Join SkillForge and acquire professional skills that employers value. Our hands-on training programs are designed to make you job-ready with industry-relevant skills and recognized certifications.</p>
+        <ul class="enrollment-benefits">
+          <li>Industry-relevant training programs</li>
+          <li>Hands-on practice with real tools</li>
+          <li>Expert trainers with years of experience</li>
+          <li>Certification upon completion</li>
+          <li>Job placement assistance</li>
+        </ul>
+      </div>
+      <form class="appointment-form" onsubmit="handleAppointmentSubmit(event)">
+        <div class="form-header">
+          <h3>Enroll Now</h3>
+          <p>Fill in your details and we'll get back to you</p>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>👤 Full Name <span style="color: #e74c3c;">*</span></label>
+            <input type="text" name="name" placeholder="Enter your full name" required>
+            <span class="form-error">Please enter your name</span>
+          </div>
+          <div class="form-group">
+            <label>📱 Phone Number <span style="color: #e74c3c;">*</span></label>
+            <input type="tel" name="phone" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+            <span class="form-error">Please enter a valid 10-digit phone number</span>
+          </div>
+          <div class="form-group">
+            <label>📧 Email <span style="color: #e74c3c;">*</span></label>
+            <input type="email" name="email" placeholder="your.email@example.com" required>
+            <span class="form-error">Please enter a valid email address</span>
+          </div>
+          <div class="form-group">
+            <label>🔧 Training Program <span style="color: #e74c3c;">*</span></label>
+            <select name="service" required>
+              <option value="">Select a program</option>
+              <option>Electrician Training</option>
+              <option>Plumber Training</option>
+              <option>Welding & Fabrication</option>
+              <option>Automobile Mechanic</option>
+              <option>AC & Refrigeration</option>
+              <option>Computer Hardware</option>
+              <option>Beauty & Cosmetology</option>
+              <option>Tailoring & Fashion</option>
+            </select>
+            <span class="form-error">Please select a program</span>
+          </div>
+          <div class="form-group">
+            <label>📅 Preferred Start Date <span style="color: #e74c3c;">*</span></label>
+            <input type="date" name="date" required min="">
+            <span class="form-error">Please select a date</span>
+          </div>
+          <div class="form-group">
+            <label>⏰ Preferred Time Slot <span style="color: #e74c3c;">*</span></label>
+            <select name="time" required>
+              <option value="">Select time slot</option>
+              <option>Morning (9 AM - 12 PM)</option>
+              <option>Afternoon (12 PM - 3 PM)</option>
+              <option>Evening (4 PM - 7 PM)</option>
+              <option>Weekend Batch</option>
+            </select>
+            <span class="form-error">Please select a time slot</span>
+          </div>
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label>📝 Previous Experience</label>
+            <textarea name="notes" placeholder="Any previous experience or background in this field?"></textarea>
+          </div>
+          <button type="submit" class="btn-appointment">🔧 Submit Enrollment</button>
+        </div>
+      </form>
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <div class="success-message" id="successMessage">
+      <h3>Enrollment Submitted!</h3>
+      <p>Thank you for your interest. We'll contact you shortly to confirm your enrollment.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-container">
+    <h2 class="section-title">Why Choose SkillForge</h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🎯</div>
+        <h3>Industry-Relevant</h3>
+        <p>Training aligned with current industry needs</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🛠️</div>
+        <h3>Hands-On Training</h3>
+        <p>Practical experience with real tools and equipment</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👨‍🏫</div>
+        <h3>Expert Trainers</h3>
+        <p>Learn from experienced professionals</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📜</div>
+        <h3>Certification</h3>
+        <p>Get recognized certificates upon completion</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💼</div>
+        <h3>Job Placement</h3>
+        <p>Assistance with job placement after training</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💰</div>
+        <h3>Affordable Fees</h3>
+        <p>Quality training at reasonable prices</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="programs">
+  <div class="services-container">
+    <h2 class="section-title">Training Programs</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-image" style="background-image: url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80);"></div>
+        <div class="service-content">
+          <h3>Electrician Training</h3>
+          <p>Complete electrical installation and repair training</p>
+          <div class="service-price">From ₹15,000</div>
+          <ul class="service-features">
+            <li>3 months program</li>
+            <li>Practical workshops</li>
+            <li>Safety certification</li>
+          </ul>
+          <button class="btn-book">Enroll Now</button>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-image" style="background-image: url(https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=800&q=80);"></div>
+        <div class="service-content">
+          <h3>Plumber Training</h3>
+          <p>Professional plumbing and pipe fitting skills</p>
+          <div class="service-price">From ₹12,000</div>
+          <ul class="service-features">
+            <li>2 months program</li>
+            <li>Hands-on practice</li>
+            <li>Tool kit included</li>
+          </ul>
+          <button class="btn-book">Enroll Now</button>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-image" style="background-image: url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80);"></div>
+        <div class="service-content">
+          <h3>Welding & Fabrication</h3>
+          <p>Master welding techniques and metal fabrication</p>
+          <div class="service-price">From ₹18,000</div>
+          <ul class="service-features">
+            <li>4 months program</li>
+            <li>Multiple welding types</li>
+            <li>Industry certification</li>
+          </ul>
+          <button class="btn-book">Enroll Now</button>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-image" style="background-image: url(https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800&q=80);"></div>
+        <div class="service-content">
+          <h3>Automobile Mechanic</h3>
+          <p>Complete auto repair and maintenance training</p>
+          <div class="service-price">From ₹20,000</div>
+          <ul class="service-features">
+            <li>6 months program</li>
+            <li>Engine & transmission</li>
+            <li>Diagnostic tools training</li>
+          </ul>
+          <button class="btn-book">Enroll Now</button>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-image" style="background-image: url(https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=800&q=80);"></div>
+        <div class="service-content">
+          <h3>AC & Refrigeration</h3>
+          <p>HVAC installation and repair training</p>
+          <div class="service-price">From ₹16,000</div>
+          <ul class="service-features">
+            <li>3 months program</li>
+            <li>Installation & repair</li>
+            <li>Gas handling certification</li>
+          </ul>
+          <button class="btn-book">Enroll Now</button>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-image" style="background-image: url(https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80);"></div>
+        <div class="service-content">
+          <h3>Computer Hardware</h3>
+          <p>PC assembly, repair, and networking</p>
+          <div class="service-price">From ₹14,000</div>
+          <ul class="service-features">
+            <li>2 months program</li>
+            <li>Hardware & software</li>
+            <li>Networking basics</li>
+          </ul>
+          <button class="btn-book">Enroll Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doctors" id="trainers">
+  <div class="doctors-container">
+    <h2 class="section-title">Our Expert Trainers</h2>
+    <div class="doctors-grid">
+      <div class="doctor-card">
+        <div class="doctor-image" style="background-image: url(https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80);"></div>
+        <div class="doctor-content">
+          <h3 class="doctor-name">Rajesh Kumar</h3>
+          <p class="doctor-specialty">Electrical & Electronics Expert</p>
+          <p class="doctor-experience">20+ Years Experience</p>
+          <p class="doctor-qualification">Diploma in Electrical Engineering</p>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-image" style="background-image: url(https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80);"></div>
+        <div class="doctor-content">
+          <h3 class="doctor-name">Priya Sharma</h3>
+          <p class="doctor-specialty">Automobile & Mechanical Expert</p>
+          <p class="doctor-experience">15+ Years Experience</p>
+          <p class="doctor-qualification">B.Tech Mechanical, ASE Certified</p>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-image" style="background-image: url(https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80);"></div>
+        <div class="doctor-content">
+          <h3 class="doctor-name">Amit Patel</h3>
+          <p class="doctor-specialty">Welding & Fabrication Expert</p>
+          <p class="doctor-experience">18+ Years Experience</p>
+          <p class="doctor-qualification">Certified Welding Inspector</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>SkillForge</h3>
+      <p>Your pathway to professional skills. We're committed to providing quality training with hands-on experience and job placement assistance.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#programs">Programs</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#about">About Us</a>
+    </div>
+    <div class="footer-section">
+      <h3>Programs</h3>
+      <a href="#">Electrician</a>
+      <a href="#">Plumber</a>
+      <a href="#">Welding</a>
+      <a href="#">Automobile</a>
+    </div>
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>📞 +91 XXXXXXXXXX</p>
+      <p>✉️ info@skillforge.in</p>
+      <p>📍 Chennai, Tamil Nadu</p>
+      <p>🕒 Mon-Sat: 9 AM - 6 PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 SkillForge Training Institute. All rights reserved. | Skills for Success.</p>
+  </div>
+</footer>
+
+<script>
+// Set minimum date to today
+document.addEventListener('DOMContentLoaded', function() {
+  const dateInput = document.querySelector('input[type="date"]');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  }
+});
+
+function handleAppointmentSubmit(event) {
+  event.preventDefault();
+  
+  const form = event.target;
+  const formData = new FormData(form);
+  let isValid = true;
+  
+  // Remove previous error states
+  form.querySelectorAll('.form-group').forEach(group => {
+    group.classList.remove('error');
+  });
+  
+  // Validate required fields
+  const requiredFields = form.querySelectorAll('[required]');
+  requiredFields.forEach(field => {
+    if (!field.value.trim()) {
+      field.closest('.form-group').classList.add('error');
+      isValid = false;
+    }
+  });
+  
+  // Validate phone number
+  const phoneField = form.querySelector('input[name="phone"]');
+  if (phoneField && phoneField.value && !/^[0-9]{10}$/.test(phoneField.value)) {
+    phoneField.closest('.form-group').classList.add('error');
+    isValid = false;
+  }
+  
+  // Validate email
+  const emailField = form.querySelector('input[name="email"]');
+  if (emailField && emailField.value && !emailField.validity.valid) {
+    emailField.closest('.form-group').classList.add('error');
+    isValid = false;
+  }
+  
+  if (isValid) {
+    // Show success message
+    const overlay = document.getElementById('overlay');
+    const successMessage = document.getElementById('successMessage');
+    
+    overlay.classList.add('show');
+    successMessage.classList.add('show');
+    
+    // Reset form
+    form.reset();
+    
+    // Hide success message after 4 seconds
+    setTimeout(() => {
+      overlay.classList.remove('show');
+      successMessage.classList.remove('show');
+    }, 4000);
+    
+    // Close on overlay click
+    overlay.addEventListener('click', function() {
+      overlay.classList.remove('show');
+      successMessage.classList.remove('show');
+    });
+  } else {
+    // Scroll to first error
+    const firstError = form.querySelector('.form-group.error');
+    if (firstError) {
+      firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+</script>
+
+</body>
+</html>
